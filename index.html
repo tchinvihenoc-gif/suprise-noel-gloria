@@ -1,0 +1,274 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Une surprise pour Gloria ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #080d27, #182d50, #071426);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.carte {
+    width: 100%;
+    max-width: 540px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255,100,150,0.18);
+    position: relative;
+    z-index: 2;
+}
+
+.petit-titre {
+    color: #ffb6c9;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+h1 {
+    color: #ffd700;
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 16px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff7299, #ffd0dc);
+    color: #351323;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff7299;
+}
+
+#message {
+    display: none;
+    margin-top: 30px;
+    animation: apparition 2s ease;
+}
+
+h2 {
+    color: #ffb6c9;
+    font-size: 29px;
+}
+
+h3 {
+    color: #ffd700;
+    margin-top: 25px;
+}
+
+.signature {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.coeur {
+    font-size: 25px;
+    animation: battre 1.2s infinite;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #b4c1d5;
+}
+
+.flocon {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: tomber linear infinite;
+    z-index: 1;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tomber {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes battre {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="carte">
+
+    <div class="petit-titre">
+        UN PETIT PROGRAMME SPÉCIALEMENT POUR TOI
+    </div>
+
+    <h1>🎄 Joyeux Noël Gloria 🎄</h1>
+
+    <p>
+        Coucou Gloria ! ❤️
+        <br><br>
+        Aujourd'hui, je n'ai pas voulu me contenter
+        d'un simple message WhatsApp.
+        J'ai préféré créer quelque chose de spécial,
+        rien que pour toi.
+        <br><br>
+        Prête à découvrir ta petite surprise ?
+    </p>
+
+    <button onclick="afficherMessage()">
+        OUVRIR TON CADEAU ❤️
+    </button>
+
+    <div id="message">
+
+        <div class="coeur">❤️</div>
+
+        <h2>JOYEUX NOËL GLORIA !</h2>
+
+        <p>
+            En ce jour spécial, je veux te souhaiter
+            un merveilleux Noël, rempli de bonheur,
+            de paix, de santé et de bénédictions.
+        </p>
+
+        <p>
+            Que Dieu veille sur toi, qu'Il guide tes pas,
+            qu'Il protège tes rêves et qu'Il ouvre devant toi
+            de belles portes.
+        </p>
+
+        <p>
+            Gloria, je voudrais que tu saches
+            que tu occupes une place particulière dans mon cœur.
+            Ta présence donne une saveur particulière
+            à certains de mes jours, et je suis heureux
+            de t'avoir dans ma vie.
+        </p>
+
+        <p>
+            Si je pouvais faire un seul souhait pour toi
+            en cette fête, ce serait de te voir heureuse,
+            épanouie et entourée de tout l'amour
+            et de toute la tendresse que tu mérites.
+        </p>
+
+        <p>
+            Je ne sais pas ce que les prochains jours
+            nous réservent, mais je souhaite que nous
+            continuions à partager de beaux moments,
+            à nous comprendre et à construire
+            de merveilleux souvenirs.
+        </p>
+
+        <h3>Tu es précieuse pour moi, Gloria. ❤️</h3>
+
+        <p>
+            Joyeux Noël encore une fois !
+        </p>
+
+        <p class="signature">
+            Avec toute mon affection ❤️
+            <br><br>
+            Ton informaticien préféré 😉
+        </p>
+
+    </div>
+
+    <footer>
+        Créé avec beaucoup d'attention ❤️
+        <br>
+        HTML • CSS • JavaScript
+    </footer>
+
+</div>
+
+<script>
+
+function afficherMessage() {
+
+    document.getElementById("message").style.display = "block";
+
+}
+
+for (let i = 0; i < 35; i++) {
+
+    let flocon = document.createElement("div");
+
+    flocon.className = "flocon";
+
+    flocon.innerHTML = "❄";
+
+    flocon.style.left = Math.random() * 100 + "vw";
+
+    flocon.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+
+    flocon.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    flocon.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(flocon);
+
+}
+
+</script>
+
+</body>
+</html>
+```
